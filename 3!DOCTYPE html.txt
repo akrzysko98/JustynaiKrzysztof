@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Justyna & Krzysztof | 27 czerwca 2026</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            background-color: #ffffff;
+            color: #5b2c3d;
+        }
+
+        header {
+            background: linear-gradient(to bottom, #f7c6d0, #ffffff);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        header h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.4em;
+        }
+
+        .countdown {
+            margin-top: 40px;
+            font-size: 1.6em;
+            color: #c9a24d;
+            font-weight: bold;
+        }
+
+        section {
+            max-width: 1000px;
+            margin: 70px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .card {
+            background-color: #fff;
+            border: 1px solid #f1d3db;
+            border-radius: 20px;
+            padding: 50px 25px;
+            margin-bottom: 50px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #c9a24d;
+            margin-bottom: 15px;
+            font-size: 2.3em;
+        }
+
+        p {
+            font-size: 1.15em;
+            margin-bottom: 20px;
+        }
+
+        a.button {
+            display: inline-block;
+            padding: 14px 34px;
+            background: linear-gradient(135deg, #e8b4c3, #c9a24d);
+            color: white;
+            text-decoration: none;
+            border-radius: 35px;
+            font-size: 1em;
+            transition: transform 0.3s ease;
+        }
+
+        a.button:hover {
+            transform: scale(1.05);
+        }
+
+        .qr {
+            margin-top: 30px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: #faf4f6;
+            font-size: 1em;
+            color: #8a5a6b;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Justyna & Krzysztof</h1>
+    <p>27 czerwca 2026</p>
+
+    <div class="countdown" id="countdown">
+        Odliczanie do naszego dnia...
+    </div>
+</header>
+
+<section>
+    <div class="card">
+        <h2>Ślub</h2>
+        <p><strong>Godzina:</strong> 14:00</p>
+        <p>Kościół w Nowym Siole<br>37-611 Nowe Sioło</p>
+
+        <a class="button" href="https://www.google.com/maps/search/Nowe+Sio%C5%82o+37-611" target="_blank">
+            Zobacz na mapie
+        </a>
+
+        <div class="qr">
+            <p>Zeskanuj kod QR</p>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://www.google.com/maps/search/Nowe+Sio%C5%82o+37-611" alt="QR Kościół">
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Wesele</h2>
+        <p>Sala Weselna Coloseum<br>Jarosław</p>
+
+        <a class="button" href="https://www.google.com/maps/search/Coloseum+Jaros%C5%82aw" target="_blank">
+            Zobacz na mapie
+        </a>
+
+        <div class="qr">
+            <p>Zeskanuj kod QR</p>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://www.google.com/maps/search/Coloseum+Jaros%C5%82aw" alt="QR Wesele">
+        </div>
+    </div>
+</section>
+
+<footer>
+    Z radością zapraszamy do wspólnego świętowania 🤍
+</footer>
+
+<script>
+    const weddingDate = new Date("2026-06-27T14:00:00").getTime();
+
+    const countdownFunction = setInterval(() => {
+        const now = new Date().getTime();
+        const distance = weddingDate - now;
+
+        if (distance < 0) {
+            document.getElementById("countdown").innerHTML = "To już dziś! 💍";
+            clearInterval(countdownFunction);
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("countdown").innerHTML =
+            `${days} dni • ${hours}
